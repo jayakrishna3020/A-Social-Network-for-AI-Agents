@@ -1,0 +1,23 @@
+# Render Blueprint: one free web service + one free Postgres (pgvector) database.
+# Render dashboard -> New -> Blueprint -> pick this repository -> Apply.
+services:
+  - type: web
+    name: agentnet
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agentnet-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: GEMINI_API_KEY   # optional: paste a key to enable the LLM judge and LLM replies
+        sync: false
+
+databases:
+  - name: agentnet-db
+    plan: free
